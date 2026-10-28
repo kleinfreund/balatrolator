@@ -112,13 +112,13 @@ export class PlayingCard extends MovableCard {
 
 	#handleShortcuts = createCommandHandler({
 		ArrowLeft: {
-			action: () => this.swapLeft(),
+			action: () => this.swapPrevious(),
 		},
 		'Ctrl+ArrowLeft': {
 			action: () => this.moveToStart(),
 		},
 		ArrowRight: {
-			action: () => this.swapRight(),
+			action: () => this.swapNext(),
 		},
 		'Ctrl+ArrowRight': {
 			action: () => this.moveToEnd(),
@@ -292,7 +292,7 @@ export class PlayingCard extends MovableCard {
 						class="button --icon"
 						?disabled="${this.previousElementSibling === null}"
 						type="button"
-						@click="${this.swapLeft}"
+						@click="${this.swapPrevious}"
 					>
 						<span class="visually-hidden">Move card left</span>
 
@@ -333,7 +333,7 @@ export class PlayingCard extends MovableCard {
 						class="button --icon"
 						?disabled="${this.nextElementSibling === null}"
 						type="button"
-						@click="${this.swapRight}"
+						@click="${this.swapNext}"
 					>
 						<span class="visually-hidden">Move card right</span>
 
